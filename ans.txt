@@ -1,0 +1,36 @@
+Lab 5 Assignment Summary
+1. Code Explanations
+the1st.c (fork program): This demonstrates process creation. It uses the fork() system call to create an identical child process that runs concurrently with the parent process.
+
+assfile1.c and assfile2.c (output program): These illustrate linker functionality across multiple source files. The assfile2.c file calls the hello() function defined externally in assfile1.c, and the linker resolves this external reference.
+
+simple1.c (sim program): This demonstrates loader functionality. It's a basic program where the loader is responsible for loading necessary shared libraries into memory at execution time (dependencies can be checked using the ldd command).
+
+2. Job of the Linker
+The linker is responsible for combining multiple object files and libraries into a single, cohesive executable file. Its primary tasks include:
+
+Symbol Resolution: Matching function calls or variable uses (symbols) defined in one file with their actual definitions in another.
+
+Relocation: Adjusting internal memory references within the code and data to their correct final positions within the combined executable.
+
+Memory Allocation: Assigning logical addresses to the code and data sections.
+
+3. Job of the Loader
+The loader is the operating system component that prepares an executable program for running and initiates its execution. Its key functions are:
+
+Memory Allocation: Allocating the required space in RAM for the program.
+
+Loading Segments: Copying the program's segments (Code/Text, Initialized Data/Data, and Uninitialized Data/BSS) into the allocated memory.
+
+Dynamic Linking: Handling the run-time linking of necessary shared libraries.
+
+Transferring Control: Jumping to the program's entry point (e.g., the main function) to begin execution.
+
+4. Makefile Implementation
+The Makefile is used to automate and manage the build process of the programs efficiently and reproducibly. It achieves this by:
+
+Defining variables for the compiler and compilation flags.
+
+Providing targets for common actions like building (compiling), cleaning (removing temporary files), and testing.
+
+Including a help target for documentation.
