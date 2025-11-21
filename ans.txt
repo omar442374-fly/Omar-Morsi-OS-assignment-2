@@ -1,4 +1,3 @@
-Lab 5 Assignment Summary
 1. Code Explanations
 the1st.c (fork program): This demonstrates process creation. It uses the fork() system call to create an identical child process that runs concurrently with the parent process.
 
